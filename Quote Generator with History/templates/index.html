@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quote Generator</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            text-align:center;
+            margin-top:40px;
+            background:#f4f4f4;
+        }
+
+        .container{
+            width:70%;
+            margin:auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px gray;
+        }
+
+        h1{
+            color:#333;
+        }
+
+        .quote{
+            font-size:24px;
+            margin:20px;
+            color:#444;
+        }
+
+        .author{
+            font-size:18px;
+            color:#777;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:10px 20px;
+            background:#007bff;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+        }
+
+        table{
+            width:100%;
+            margin-top:20px;
+            border-collapse:collapse;
+        }
+
+        table, th, td{
+            border:1px solid #ddd;
+        }
+
+        th, td{
+            padding:10px;
+        }
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Random Quote Generator</h1>
+
+    <div class="quote">
+        "{{ quote }}"
+    </div>
+
+    <div class="author">
+        - {{ author }}
+    </div>
+
+    <a href="/" class="btn">Generate New Quote</a>
+
+    <h2>Quote History</h2>
+
+    <table>
+        <tr>
+            <th>Quote</th>
+            <th>Author</th>
+        </tr>
+
+        {% for q in history %}
+        <tr>
+            <td>{{ q[0] }}</td>
+            <td>{{ q[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>
